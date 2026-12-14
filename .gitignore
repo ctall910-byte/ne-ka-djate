@@ -1,0 +1,6 @@
+node_modules
+dist
+dev-dist
+release
+outils/cle-privee.json
+android

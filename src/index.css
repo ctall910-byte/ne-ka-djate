@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Couleurs de la charte (mode jour) */
+:root {
+  --fond: #F5F7FA;
+  --carte: #FFFFFF;
+  --texte: #1B3E64;
+  --texte-doux: #56657A;
+  --solde: #1B3E64;
+  --action: #F49E1B;
+  --succes: #1F7A56;
+  --ligne: #E8EDF3;
+  --alerte: #C0392B;
+}
+
+/* Mode sombre : seules les valeurs changent (bouton à venir) */
+:root[data-theme="sombre"] {
+  --fond: #0F1A2B;
+  --carte: #18263B;
+  --texte: #EEF3F9;
+  --texte-doux: #A9B8CC;
+  --action: #F5A833;
+  --succes: #4CC38A;
+  --ligne: #2A3A53;
+  --alerte: #FF7A70;
+}
+
+@theme inline {
+  --color-fond: var(--fond);
+  --color-carte: var(--carte);
+  --color-texte: var(--texte);
+  --color-texte-doux: var(--texte-doux);
+  --color-solde: var(--solde);
+  --color-action: var(--action);
+  --color-succes: var(--succes);
+  --color-ligne: var(--ligne);
+  --color-alerte: var(--alerte);
+  --font-sans: "Poppins", system-ui, sans-serif;
+}
+
+body {
+  background: var(--fond);
+  color: var(--texte);
+}
+
+@layer base {
+  body { font-size: 15px; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  button, a { transition: background-color .2s, transform .1s; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+  label { font-size: 13px; font-weight: 500; color: var(--texte-doux); }
+  label .champ { margin-top: 4px; color: var(--texte); }
+  h2 { font-size: 17px; }
+}
+
+@layer components {
+  .page { @apply mx-auto max-w-4xl space-y-4 p-5 md:p-8; }
+  .page > h1 { font-size: 26px; letter-spacing: -.02em; }
+  .carte { @apply rounded-[22px] bg-carte p-5; box-shadow: 0 6px 18px rgba(27,62,100,.07); }
+  .solde { @apply rounded-[26px] bg-solde p-6 text-white; box-shadow: 0 12px 28px rgba(27,62,100,.22); }
+  .trois { @apply grid; }
+  .colonnes { @apply grid items-start gap-4; }
+  .montant { @apply mt-1 text-[24px] font-bold; letter-spacing: -.02em; }
+  .devise { @apply ml-1 text-[14px] font-medium text-action; letter-spacing: 0; }
+  .champ { @apply min-h-12 w-full rounded-2xl border-2 border-ligne bg-carte px-4 text-[15px] focus:border-action focus:outline-none; }
+  .bouton { @apply flex min-h-[60px] w-full cursor-pointer items-center justify-center gap-2 rounded-[20px] bg-action px-4 text-base font-bold text-[#1B3E64] active:scale-[.96]; }
+  .bouton-clair { @apply border-2 border-texte bg-carte text-texte; }
+  .tableau { @apply w-full text-left text-sm whitespace-nowrap; }
+  .tableau th { @apply px-3 py-2 text-xs font-medium text-texte-doux; }
+  .tableau td { @apply px-3 py-4 border-t border-ligne; }
+  .point { @apply h-2.5 w-2.5 shrink-0 rounded-full; }
+}
+
+/* Cartes de chiffres : la première en grand */
+.trois { grid-template-columns: 1fr 1fr; gap: .75rem; }
+.trois > :first-child { grid-column: span 2; }
+@media (min-width: 900px) { .trois { grid-template-columns: 1.4fr 1fr 1fr; } .trois > :first-child { grid-column: auto; } }
+.carte.overflow-x-auto { max-height: 62vh; overflow: auto; }
+.tableau th { position: sticky; top: 0; background: var(--carte); }
+@keyframes entree { from { opacity: 0; transform: translateY(8px); } }
+.entree { animation: entree .2s ease; }
+.trois > * { animation: entree .25s ease backwards; }
+.trois > :nth-child(2) { animation-delay: 50ms; }
+.trois > :nth-child(3) { animation-delay: 100ms; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Impression et PDF : seulement le rapport affiché */
+@media print {
+  aside, nav, .no-print, .page button { display: none !important; }
+  div { padding-left: 0 !important; }
+  .carte { box-shadow: none; max-height: none !important; }
+  .entree { animation: none; }
+}
+
+body { padding-top: env(safe-area-inset-top, 0px); }
